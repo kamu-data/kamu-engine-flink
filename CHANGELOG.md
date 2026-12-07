@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.18.3] - 2026-12-07
+### Changed
+- Disabled Flink managed memory (`taskmanager.memory.managed.fraction: 0`), giving it to the task heap instead, since the engine uses the heap-based HashMap state backend - this allows larger temporal-join inputs to fit in memory
+
 ## [0.18.2] - 2024-04-13
 ### Changed
 - Less verbose default logging level
