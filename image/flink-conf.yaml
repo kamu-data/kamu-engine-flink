@@ -262,3 +262,9 @@ query.server.port: 6125
 #==============================================================================
 
 task.cancellation.timeout: 0
+
+# Managed memory only serves RocksDB and batch operators, neither of which the engine uses:
+# state lives in the heap-based HashMap backend. Giving that memory to the task heap instead
+# (512 MiB -> 1 GiB of JVM heap at the same process size) lets large temporal-join inputs fit,
+# since all input rows are buffered in state until the end-of-input watermark.
+taskmanager.memory.managed.fraction: 0
